@@ -254,7 +254,7 @@ cmake -S D:\llm\src\llama.cpp -B D:\llm\build-cuda -G Ninja `
 cmake --build D:\llm\build-cuda --target ggml-cuda -j 8
 ```
 
-将 `build-zen4` 产出的 `llama-server.exe`、`libllama*.dll`、`libmtmd.dll`、`ggml*.dll`（及 MSYS2 运行库）与 `build-cuda` 产出的 `ggml-cuda.dll` + CUDA 12.8 运行库放至同一目录（如 `D:\llm\qwen4\bin-zen4\`），按第 2.3 节放入 4 个 GGUF 模型后运行 [`scripts/start-gsq-256k.bat`](scripts/start-gsq-256k.bat) 即可提供 Web UI、OpenAI `/v1` 与 Anthropic `/v1/messages`（含视觉与 `xhigh` 思考）服务。
+将 `build-zen4` 产出的 `llama-server.exe`、`libllama*.dll`、`libmtmd.dll`、`ggml*.dll`（及 MSYS2 运行库）与 `build-cuda` 产出的 `ggml-cuda.dll` + CUDA 12.8 运行库放至同一目录（如 `D:\llm\qwen4\bin-zen4\`），按第 2.3 节将 4 个 GGUF 模型放入 `D:\llm\qwen4\models\GSQ-RCO\`，再将 [`scripts/start-gsq-256k.bat`](scripts/start-gsq-256k.bat) 复制到 `D:\llm\qwen4\` 后双击运行（或先 `set BASE_DIR=D:\llm\qwen4` 再运行），即可提供 Web UI、OpenAI `/v1` 与 Anthropic `/v1/messages`（含视觉与 `xhigh` 思考）服务。
 
 ### 6.3 复现评测
 

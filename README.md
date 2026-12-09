@@ -254,7 +254,7 @@ cmake -S D:\llm\src\llama.cpp -B D:\llm\build-cuda -G Ninja `
 cmake --build D:\llm\build-cuda --target ggml-cuda -j 8
 ```
 
-Place `llama-server.exe`, `libllama*.dll`, `libmtmd.dll`, `ggml*.dll` (plus MSYS2 runtime DLLs) from `build-zen4` together with `ggml-cuda.dll` and CUDA 12.8 runtime DLLs from `build-cuda` in a single folder (e.g., `D:\llm\qwen4\bin-zen4\`), place the 4 GGUF files from Section 2.3 into `models\GSQ-RCO\`, and launch [`scripts/start-gsq-256k.bat`](scripts/start-gsq-256k.bat).
+Place `llama-server.exe`, `libllama*.dll`, `libmtmd.dll`, `ggml*.dll` (plus MSYS2 runtime DLLs) from `build-zen4` together with `ggml-cuda.dll` and CUDA 12.8 runtime DLLs from `build-cuda` in a single folder (e.g., `D:\llm\qwen4\bin-zen4\`), place the 4 GGUF files from Section 2.3 into `D:\llm\qwen4\models\GSQ-RCO\`, copy [`scripts/start-gsq-256k.bat`](scripts/start-gsq-256k.bat) into `D:\llm\qwen4\` (or run it with `set BASE_DIR=D:\llm\qwen4`), and launch it.
 
 ### 6.3 Reproducing Benchmarks
 

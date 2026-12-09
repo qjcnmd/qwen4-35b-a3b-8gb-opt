@@ -1,11 +1,43 @@
 @echo off
+setlocal
 chcp 65001 >nul
 title Qwen4-35B-A3B GSQ-RCO (Elastic 256K + DFlash-2 MXFP4 + Async LW-2 + Zen4/sm89 + xhigh)
-set "BASE_DIR=%~dp0"
+
+if not defined BASE_DIR (
+    set "BASE_DIR=%~dp0"
+    if not exist "%~dp0bin-zen4\llama-server.exe" (
+        if exist "%~dp0..\bin-zen4\llama-server.exe" set "BASE_DIR=%~dp0..\"
+    )
+)
+if not "%BASE_DIR:~-1%"=="\" set "BASE_DIR=%BASE_DIR%\"
+
 set "BIN=%BASE_DIR%bin-zen4\llama-server.exe"
 set "MODEL=%BASE_DIR%models\GSQ-RCO\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf"
+set "MODEL2=%BASE_DIR%models\GSQ-RCO\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00002-of-00002.gguf"
 set "DRAFT=%BASE_DIR%models\GSQ-RCO\dflash2-Qwen4-35B-A3B-MXFP4.gguf"
 set "MMPROJ=%BASE_DIR%models\GSQ-RCO\mmproj-Qwen4-35B-A3B-BF16.gguf"
+
+if not exist "%BIN%" (
+    echo [ERROR] llama-server.exe not found:
+    echo   %BIN%
+    echo.
+    echo Copy this script into the deployment root containing bin-zen4\ and models\,
+    echo or set BASE_DIR before running, e.g.: set BASE_DIR=D:\llm\qwen4
+    echo.
+    pause
+    exit /b 1
+)
+for %%F in ("%MODEL%" "%MODEL2%" "%DRAFT%" "%MMPROJ%") do (
+    if not exist %%F (
+        echo [ERROR] Required GGUF file not found:
+        echo   %%~F
+        echo.
+        echo Place all 4 GGUF files under: %BASE_DIR%models\GSQ-RCO\
+        echo.
+        pause
+        exit /b 1
+    )
+)
 
 set "GGML_CUDA_WDDM_FLUSH=1"
 set "GGML_CUDA_INDEXER_SMALL_TILE=1"
