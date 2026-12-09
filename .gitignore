@@ -1,0 +1,25 @@
+# Model weights & binaries (never commit multi-GB GGUFs or build outputs)
+*.gguf
+*.bin
+*.exe
+*.dll
+*.lib
+*.obj
+*.pdb
+build*/
+
+# Raw server & client logs (keep curated JSONs & verification scripts only)
+benchmarks/results/**/*.log
+benchmarks/results/**/*.ndjson
+benchmarks/results/*.raw.txt
+*.tmp
+__pycache__/
+*.pyc
+
+# Local secrets & OS artifacts
+.env
+*.key
+*.pem
+Thumbs.db
+desktop.ini
+.DS_Store
